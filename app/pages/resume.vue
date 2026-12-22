@@ -1,4 +1,4 @@
 <template>
-    <!-- US resume default; switch back to /pdf/resume.pdf when back in Australia. -->
-    <PdfResume title="/pdf/resume-us.pdf"/>
+    <!-- US resume is currently served at /pdf/resume.pdf; restore the AU file when back in Australia. -->
+    <PdfResume title="/pdf/resume.pdf"/>
 </template>

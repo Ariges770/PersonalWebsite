@@ -63,6 +63,22 @@ export default defineNuxtConfig({
       transformers: ['~~/transformers/comark']
     }
   },
+  // Temporary resume redirects. Keep these 302 (temporary) with no-store so
+  // clients/CDNs do not pin an old dated PDF. See RESUME_UPDATES.md.
+  routeRules: {
+    '/resume': {
+      redirect: { to: '/pdf/2026/12/30/us/resume.pdf', statusCode: 302 },
+      headers: { 'Cache-Control': 'no-store' },
+    },
+    '/us/resume': {
+      redirect: { to: '/pdf/2026/12/30/us/resume.pdf', statusCode: 302 },
+      headers: { 'Cache-Control': 'no-store' },
+    },
+    '/au/resume': {
+      redirect: { to: '/pdf/2026/12/30/au/resume.pdf', statusCode: 302 },
+      headers: { 'Cache-Control': 'no-store' },
+    },
+  },
   hooks: {
     // Bundle the cloned content source (Obsidian repo under .data/content) into
     // the static output as /content/... so frontmatter `img` paths and markdown

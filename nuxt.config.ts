@@ -63,13 +63,10 @@ export default defineNuxtConfig({
       transformers: ['~~/transformers/comark']
     }
   },
-  // Temporary resume redirects. Keep these 302 (temporary) with no-store so
+  // Temporary market resume redirects (/us/resume, /au/resume). /resume is a
+  // real HTML page (app/pages/resume.vue), not a redirect. Keep these 302 (temporary) with no-store so
   // clients/CDNs do not pin an old dated PDF. See RESUME_UPDATES.md.
   routeRules: {
-    '/resume': {
-      redirect: { to: '/pdf/2026/12/30/us/resume.pdf', statusCode: 302 },
-      headers: { 'Cache-Control': 'no-store' },
-    },
     '/us/resume': {
       redirect: { to: '/pdf/2026/12/30/us/resume.pdf', statusCode: 302 },
       headers: { 'Cache-Control': 'no-store' },

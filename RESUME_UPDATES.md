@@ -41,3 +41,15 @@ Never add a `/resume` entry to `routeRules`.
      `Location` and `Cache-Control: no-store`
    - `/pdf/2026/.../resume.pdf`, `/pdf/resume.pdf` and `/pdf/resume-us.pdf`
      return `200` with `application/pdf` and the expected latest US/AU bytes.
+
+## Workflow policy (2027-01-01)
+
+- Kanban card -> Coder workspace -> PR review is for **code changes only**.
+- Resume/PDF/content updates are committed **directly to `main`**; no Kanban
+  card or PR is required. For resume updates this includes the dated copies,
+  the legacy `public/pdf/resume.pdf` and `public/pdf/resume-us.pdf` refreshes,
+  and the market redirect target updates in `nuxt.config.ts` (`routeRules`).
+- Code changes still go through Kanban/Coder/PR and are not pushed directly to
+  `main`.
+- Existing PRs are left for Ari's merge decision; do not merge them on his
+  behalf.

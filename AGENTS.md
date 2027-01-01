@@ -2,6 +2,15 @@
 
 Personal site (Ari Gestetner). Stack: Nuxt 4 + Vue 3.5 + Nuxt Content v3 + Nuxt UI v3, TypeScript, npm. The repo lives in `/home/coder/PersonalWebsite` — the workspace root `/` is the home directory, not the repo.
 
+## Workflow policy (2027-01-01)
+
+- **Code changes:** use the Kanban card -> Coder workspace -> GitHub PR flow
+  (PRs are left for Ari's merge decision; do not merge them yourself).
+- **Resume/PDF/content changes:** commit directly to `main`; no Kanban card or
+  PR is required. This includes dated resume PDFs, legacy resume PDF refreshes,
+  market redirect target updates in `nuxt.config.ts`, content, and docs.
+  See `RESUME_UPDATES.md` for the resume update steps.
+
 ## Commands
 
 - `npm run dev` / `npm run build` / `npm run generate` / `npm run preview`

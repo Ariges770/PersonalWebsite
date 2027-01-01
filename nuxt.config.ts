@@ -67,15 +67,15 @@ export default defineNuxtConfig({
   // clients/CDNs do not pin an old dated PDF. See RESUME_UPDATES.md.
   routeRules: {
     '/resume': {
-      redirect: { to: '/pdf/2026/12/30/us/resume.pdf', statusCode: 302 },
+      redirect: { to: '/pdf/2027/01/01/us/resume.pdf', statusCode: 302 },
       headers: { 'Cache-Control': 'no-store' },
     },
     '/us/resume': {
-      redirect: { to: '/pdf/2026/12/30/us/resume.pdf', statusCode: 302 },
+      redirect: { to: '/pdf/2027/01/01/us/resume.pdf', statusCode: 302 },
       headers: { 'Cache-Control': 'no-store' },
     },
     '/au/resume': {
-      redirect: { to: '/pdf/2026/12/30/au/resume.pdf', statusCode: 302 },
+      redirect: { to: '/pdf/2027/01/01/au/resume.pdf', statusCode: 302 },
       headers: { 'Cache-Control': 'no-store' },
     },
   },

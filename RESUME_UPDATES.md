@@ -1,7 +1,9 @@
 # Resume update process
 
-Resume PDFs are versioned by date and the public resume links redirect to the
-current dated copies.
+Resume PDFs are versioned by date. The market links `/us/resume` and
+`/au/resume` redirect to the current dated copies. `/resume` is NOT a redirect:
+it is a real HTML page (`app/pages/resume.vue`) that embeds `/pdf/resume.pdf`.
+Never add a `/resume` entry to `routeRules`.
 
 ## Layout
 
@@ -25,15 +27,17 @@ current dated copies.
    - US version includes phone `+1 414 973 9757`
    - AU version's Libraries line ends with `Fable`
 3. Update the redirect targets in `nuxt.config.ts` (`routeRules`):
-   - `/resume` and `/us/resume` -> latest US dated PDF
+   - `/us/resume` -> latest US dated PDF
    - `/au/resume` -> latest AU dated PDF
+   Do not touch `/resume` (it stays the HTML page).
    Keep the redirects temporary (`302`) and keep
    `Cache-Control: no-store` on the redirect response (do not use `301`).
 4. Refresh the real files `public/pdf/resume.pdf` and
    `public/pdf/resume-us.pdf` by copying the latest US PDF over them. Do not
    turn these paths into redirects.
 5. Verify on a preview/deployment:
-   - `/resume`, `/us/resume`, `/au/resume` return `302` with the expected
+   - `/resume` returns `200` HTML (not a redirect)
+   - `/us/resume`, `/au/resume` return `302` with the expected
      `Location` and `Cache-Control: no-store`
    - `/pdf/2026/.../resume.pdf`, `/pdf/resume.pdf` and `/pdf/resume-us.pdf`
      return `200` with `application/pdf` and the expected latest US/AU bytes.
